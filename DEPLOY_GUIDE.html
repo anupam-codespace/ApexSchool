@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deploy Apex School Website to Vercel</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e40af, #059669);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .header p { opacity: 0.9; font-size: 1.1rem; }
+        .content { padding: 2rem; }
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #1e40af;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+        }
+        .step h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .step ol, .step ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .step li { margin: 0.5rem 0; }
+        .btn {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 64, 175, 0.4);
+        }
+        .btn.secondary {
+            background: #059669;
+        }
+        .btn.secondary:hover {
+            background: #047857;
+        }
+        .success {
+            background: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+        .info {
+            background: #d1ecf1;
+            border-left-color: #17a2b8;
+            color: #0c5460;
+        }
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Deploy Apex Public Central School</h1>
+            <p>Your website is ready! Let's get it live on Vercel</p>
+        </div>
+        
+        <div class="content">
+            <div class="step success">
+                <h3>✅ Step 1: Code is on GitHub (DONE!)</h3>
+                <p>Your code is already pushed to:</p>
+                <p style="margin-top: 0.5rem;"><strong>https://github.com/anupam-codespace/ApexSchool</strong></p>
+            </div>
+
+            <div class="step">
+                <h3>🌐 Step 2: Deploy to Vercel (2 Minutes)</h3>
+                <ol>
+                    <li>Click this button to open your Vercel dashboard:</li>
+                </ol>
+                <a href="https://vercel.com/anupam-sahas-projects" target="_blank" class="btn">
+                    Open Vercel Dashboard
+                </a>
+                
+                <ol start="2" style="margin-top: 1rem;">
+                    <li>Click <span class="highlight">"Add New"</span> → <span class="highlight">"Project"</span></li>
+                    <li>Find <span class="highlight">"ApexSchool"</span> in your GitHub repositories</li>
+                    <li>Click <span class="highlight">"Import"</span></li>
+                    <li>Vercel will auto-detect Next.js (no changes needed)</li>
+                    <li>Click <span class="highlight">"Deploy"</span></li>
+                    <li>Wait 2-3 minutes for build to complete</li>
+                </ol>
+            </div>
+
+            <div class="step info">
+                <h3>🎉 Step 3: Your Website is Live!</h3>
+                <p>After deployment completes, you'll get a URL like:</p>
+                <p style="margin-top: 0.5rem;"><strong>https://apex-school-xxxxx.vercel.app</strong></p>
+                <p style="margin-top: 1rem;">Click it to see your complete website with:</p>
+                <ul>
+                    <li>✅ Professional header & navigation</li>
+                    <li>✅ 5-slide hero carousel</li>
+                    <li>✅ All content sections</li>
+                    <li>✅ Working admission form</li>
+                    <li>✅ WhatsApp button</li>
+                    <li>✅ Responsive mobile design</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <h3>🌍 Step 4: Add Custom Domain (Optional)</h3>
+                <p>To use <strong>apexalg.in</strong>:</p>
+                <ol>
+                    <li>In Vercel project → <span class="highlight">Settings → Domains</span></li>
+                    <li>Add: <code>apexalg.in</code> and <code>www.apexalg.in</code></li>
+                    <li>Follow Vercel's DNS instructions for Hostinger</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <h3>📋 Step 5: Configure Google Sheets (For Form Submissions)</h3>
+                <p>The form works but needs Google Sheets connection:</p>
+                <ol>
+                    <li>Follow the guide in <strong>DEPLOYMENT.md</strong></li>
+                    <li>Create Google Sheet with the provided columns</li>
+                    <li>Deploy the Apps Script (code provided)</li>
+                    <li>Add the script URL to Vercel environment variables</li>
+                </ol>
+                <p style="margin-top: 1rem;"><em>You can do this later - the site works fine without it!</em></p>
+            </div>
+
+            <div class="step success">
+                <h3>📞 Contact Details Already Configured</h3>
+                <ul>
+                    <li>Primary: <strong>+91 84040 68685</strong></li>
+                    <li>Secondary: <strong>+91 88765 05850</strong></li>
+                    <li>Email: <strong>apexpubliccentralschool@gmail.com</strong></li>
+                    <li>WhatsApp: <strong>+91 84040 68685</strong></li>
+                </ul>
+            </div>
+
+            <div style="text-align: center; padding: 2rem 0; border-top: 2px solid #e9ecef; margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem;">Quick Links</h3>
+                <a href="https://vercel.com/anupam-sahas-projects" target="_blank" class="btn">
+                    🚀 Deploy Now
+                </a>
+                <a href="https://github.com/anupam-codespace/ApexSchool" target="_blank" class="btn secondary">
+                    📂 View Code on GitHub
+                </a>
+            </div>
+
+            <div style="text-align: center; padding: 1rem; color: #6c757d; font-size: 0.9rem;">
+                <p>Designed & Developed by <strong>ergonomix</strong></p>
+                <p style="margin-top: 0.5rem;">© 2026 Apex Public Central School. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
