@@ -1,3 +1,5 @@
+"use client";
+
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SCHOOL_CONFIG } from "@/config/school";
 import { formatPhoneNumber } from "@/lib/utils";
