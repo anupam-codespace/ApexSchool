@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import { SCHOOL_CONFIG, NAVIGATION_ITEMS } from "@/config/school";
 import { Button } from "@/components/ui/button";
@@ -69,10 +70,16 @@ export default function Header() {
             {/* Logo */}
             <button
               onClick={() => handleNavClick("#home")}
-              className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+              className="flex items-center gap-3 hover:opacity-90 transition-opacity"
             >
-              <div className="h-12 w-12 lg:h-14 lg:w-14 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl lg:text-2xl">A</span>
+              <div className="relative h-12 w-12 lg:h-14 lg:w-14">
+                <Image
+                  src="/images/school-logo.jpg"
+                  alt="Apex Public Central School Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
               </div>
               <div className="text-left">
                 <div className="font-heading font-bold text-base lg:text-lg leading-tight text-foreground">

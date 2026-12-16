@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SCHOOL_CONFIG } from "@/config/school";
 import { formatPhoneNumber } from "@/lib/utils";
@@ -30,8 +31,13 @@ export default function Footer() {
           {/* School Identity */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="h-12 w-12 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">A</span>
+              <div className="relative h-12 w-12 rounded-lg overflow-hidden bg-white">
+                <Image
+                  src="/images/school-logo.jpg"
+                  alt="Apex Public Central School"
+                  fill
+                  className="object-contain p-1"
+                />
               </div>
               <div className="font-heading font-bold text-lg leading-tight">
                 {SCHOOL_CONFIG.name}
