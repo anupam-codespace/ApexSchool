@@ -31,7 +31,7 @@ export default function PrincipalMessage() {
             {/* Message */}
             <div className="lg:col-span-3 space-y-4 text-muted-foreground leading-relaxed">
               <p className="text-lg font-medium text-foreground">
-                Every child's journey begins with encouragement, understanding and the
+                Every child&apos;s journey begins with encouragement, understanding and the
                 opportunity to explore.
               </p>
               <p>
@@ -40,7 +40,7 @@ export default function PrincipalMessage() {
                 lifelong love for learning.
               </p>
               <p>
-                We believe that quality education goes beyond textbooks. It's about
+                We believe that quality education goes beyond textbooks. It&apos;s about
                 nurturing curiosity, building character and helping every child develop
                 the confidence to reach their full potential.
               </p>
