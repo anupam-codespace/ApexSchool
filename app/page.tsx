@@ -6,7 +6,7 @@ import AboutSection from "@/components/home/AboutSection";
 import PrincipalMessage from "@/components/home/PrincipalMessage";
 import AcademicProgrammes from "@/components/home/AcademicProgrammes";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
-import LifeSkillsWheel from "@/components/home/LifeSkillsWheel";
+import LifeLiteracyWheel from "@/components/home/LifeLiteracyWheel";
 import FacilitiesSection from "@/components/home/FacilitiesSection";
 import AdmissionSection from "@/components/home/AdmissionSection";
 import NoticesSection from "@/components/home/NoticesSection";
@@ -26,7 +26,7 @@ export default function Home() {
         <PrincipalMessage />
         <AcademicProgrammes />
         <WhyChooseUs />
-        <LifeSkillsWheel />
+        <LifeLiteracyWheel />
         <FacilitiesSection />
         <AdmissionSection />
         <NoticesSection />
