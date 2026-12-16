@@ -15,7 +15,7 @@ export default function PrincipalMessage() {
             <div className="lg:col-span-2">
               <div className="aspect-[3/4] bg-gradient-to-br from-primary/10 to-accent/10 rounded-xl overflow-hidden flex items-center justify-center">
                 <div className="text-center text-muted-foreground text-sm">
-                  <p>[Principal's Photo]</p>
+                  <p>[Principal&apos;s Photo]</p>
                   <p className="text-xs mt-2">Professional portrait</p>
                 </div>
               </div>

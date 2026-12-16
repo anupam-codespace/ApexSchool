@@ -142,12 +142,12 @@ export default function AdmissionForm() {
           {/* Child Name */}
           <div className="space-y-2">
             <Label htmlFor="childName">
-              Child's Name <span className="text-destructive">*</span>
+              Child&apos;s Name <span className="text-destructive">*</span>
             </Label>
             <Input
               id="childName"
               {...register("childName")}
-              placeholder="Enter child's full name"
+              placeholder="Enter child&apos;s full name"
               className={errors.childName ? "border-destructive" : ""}
             />
             {errors.childName && (
@@ -217,7 +217,7 @@ export default function AdmissionForm() {
           <Label htmlFor="consent" className="text-sm leading-relaxed">
             I agree to be contacted by {SCHOOL_CONFIG.name} regarding admission
             enquiries and understand that my information will be used in
-            accordance with the school's privacy policy.{" "}
+            accordance with the school&apos;s privacy policy.{" "}
             <span className="text-destructive">*</span>
           </Label>
         </div>

@@ -5,7 +5,7 @@ const FEATURES = [
     icon: GraduationCap,
     title: "Student-Centred Learning",
     description:
-      "Every child's unique learning style and pace is respected and supported.",
+      "Every child&apos;s unique learning style and pace is respected and supported.",
   },
   {
     icon: Users,

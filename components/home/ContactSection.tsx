@@ -11,7 +11,7 @@ export default function ContactSection() {
             Get In Touch
           </h2>
           <p className="text-lg text-muted-foreground">
-            We're here to answer your questions and help you learn more about our school.
+            We&apos;re here to answer your questions and help you learn more about our school.
           </p>
         </div>
 
