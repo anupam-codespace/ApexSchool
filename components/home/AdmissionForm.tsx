@@ -16,6 +16,7 @@ import {
   type AdmissionFormData,
 } from "@/lib/validations/admission";
 
+
 export default function AdmissionForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
