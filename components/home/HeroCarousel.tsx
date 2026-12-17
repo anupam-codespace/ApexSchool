@@ -50,7 +50,7 @@ export default function HeroCarousel() {
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Desktop & Tablet 16:9 Carousel */}
-      <div className="hidden md:block relative w-full aspect-[16/9] max-h-[760px]">
+      <div className="hidden md:block relative w-full aspect-[16/9]">
         {DESKTOP_SLIDES.map((slide, index) => (
           <div
             key={slide.src}
