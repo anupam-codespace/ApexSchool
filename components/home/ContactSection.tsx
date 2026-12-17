@@ -67,15 +67,6 @@ export default function ContactSection() {
             </address>
           </div>
         </div>
-
-        {/* Compact Location Strip */}
-        <div className="mt-8 max-w-2xl mx-auto bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-center gap-3 text-center">
-          <MapPin className="h-5 w-5 text-primary flex-shrink-0" />
-          <p className="text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">Location:</span>{" "}
-            {SCHOOL_CONFIG.address.full}
-          </p>
-        </div>
       </div>
     </section>
   );

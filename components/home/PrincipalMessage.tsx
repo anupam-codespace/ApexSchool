@@ -8,15 +8,15 @@ export default function PrincipalMessage() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-2">
-              A Message from Our C.E.O
+              Leadership Vision &amp; Welcome
             </h2>
-            <div className="h-1 w-24 bg-primary mx-auto" />
+            <div className="h-1 w-24 bg-amber-400 mx-auto" />
           </div>
 
-          <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 border border-slate-100">
-            <Quote className="h-10 w-10 text-primary/20 mb-4" />
-            <div className="space-y-4 text-muted-foreground leading-relaxed text-base md:text-lg">
-              <p className="font-medium text-foreground">
+          <div className="bg-amber-50/90 rounded-2xl shadow-lg p-8 md:p-12 border border-amber-200">
+            <Quote className="h-10 w-10 text-amber-500/40 mb-4" />
+            <div className="space-y-4 text-slate-700 leading-relaxed text-base md:text-lg">
+              <p className="font-medium text-slate-900">
                 Every child&apos;s journey begins with encouragement, care, and the right
                 foundation.
               </p>
@@ -32,11 +32,11 @@ export default function PrincipalMessage() {
               </p>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-slate-100">
-              <p className="font-heading font-bold text-lg text-foreground">
+            <div className="mt-8 pt-6 border-t border-amber-200/80">
+              <p className="font-heading font-bold text-lg text-slate-900">
                 {SCHOOL_CONFIG.ceo.designation} – {SCHOOL_CONFIG.ceo.name}
               </p>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-slate-600">
                 {SCHOOL_CONFIG.ceo.subtitle}
               </p>
             </div>

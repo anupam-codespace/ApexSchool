@@ -148,17 +148,20 @@ export default function Footer() {
           </div>
 
           {/* Developer Attribution */}
-          <div className="mt-6 text-center">
+          <div className="mt-6 text-center space-y-1">
             <p className="text-xs text-slate-500">
               Designed &amp; Developed by{" "}
               <a
-                href="https://ergonomix.in"
+                href="https://onexmedia.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-slate-400 hover:text-white font-medium transition-colors underline underline-offset-2"
               >
                 ergonomix
               </a>
+            </p>
+            <p className="text-[11px] text-slate-600">
+              Last modified: 18 Dec 2026
             </p>
           </div>
         </div>

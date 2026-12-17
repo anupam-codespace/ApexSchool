@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { motion } from "framer-motion";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -69,19 +70,29 @@ export default function AdmissionForm() {
 
   if (isSuccess) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12 text-center">
-        <div className="inline-flex items-center justify-center h-16 w-16 bg-green-100 text-green-600 rounded-full mb-6">
-          <CheckCircle2 className="h-8 w-8" />
-        </div>
-        <h3 className="font-heading text-2xl font-bold mb-4">
-          Thank You for Your Interest!
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+        className="bg-white rounded-2xl shadow-lg p-8 md:p-12 text-center border border-emerald-200"
+      >
+        <motion.div
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.1 }}
+          className="inline-flex items-center justify-center h-16 w-16 bg-emerald-100 text-emerald-600 rounded-full mb-6"
+        >
+          <CheckCircle2 className="h-9 w-9" />
+        </motion.div>
+        <h3 className="font-heading text-2xl font-bold mb-3 text-slate-900">
+          Thank You! Your Details Have Been Received
         </h3>
-        <p className="text-muted-foreground mb-6">
-          Your admission enquiry has been received successfully. Our team will get
-          in touch with you shortly.
+        <p className="text-muted-foreground mb-6 max-w-md mx-auto">
+          Thank you for your interest in {SCHOOL_CONFIG.name}. Our admission team will
+          soon be contacting you!
         </p>
         <Button onClick={() => setIsSuccess(false)}>Submit Another Enquiry</Button>
-      </div>
+      </motion.div>
     );
   }
 
@@ -114,8 +125,11 @@ export default function AdmissionForm() {
             </Label>
             <Input
               id="contactNumber"
+              type="tel"
+              maxLength={10}
+              inputMode="numeric"
               {...register("contactNumber")}
-              placeholder="Enter 10-digit mobile number"
+              placeholder="10-digit mobile number"
               className={errors.contactNumber ? "border-destructive" : ""}
             />
             {errors.contactNumber && (
