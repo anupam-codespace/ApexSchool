@@ -1,4 +1,7 @@
 import AdmissionForm from "./AdmissionForm";
+import { Phone } from "lucide-react";
+import { SCHOOL_CONFIG } from "@/config/school";
+import { formatPhoneNumber } from "@/lib/utils";
 
 export default function AdmissionSection() {
   return (
@@ -10,30 +13,33 @@ export default function AdmissionSection() {
               Take the First Step Towards a Brighter Future
             </h2>
             <p className="text-lg text-muted-foreground">
-              Interested in joining Apex Public Central School? Share a few details 
+              Interested in joining {SCHOOL_CONFIG.name}? Share a few details
               and our admission team will get in touch with you.
             </p>
           </div>
 
           <AdmissionForm />
 
-          <div className="mt-8 text-center text-sm text-muted-foreground">
-            <p>
-              Have questions? Call us at{" "}
-              <a
-                href="tel:+918404068685"
-                className="text-primary hover:underline font-medium"
-              >
-                +91 84040 68685
-              </a>{" "}
-              or{" "}
-              <a
-                href="tel:+918876505850"
-                className="text-primary hover:underline font-medium"
-              >
-                +91 88765 05850
-              </a>
+          <div className="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-4 md:p-5 text-center">
+            <p className="text-sm text-muted-foreground mb-3">
+              Have questions? Speak directly with our admission desk:
             </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
+              <a
+                href={`tel:${SCHOOL_CONFIG.contact.primary}`}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm w-full sm:w-auto justify-center"
+              >
+                <Phone className="h-4 w-4" />
+                {formatPhoneNumber(SCHOOL_CONFIG.contact.primary)}
+              </a>
+              <a
+                href={`tel:${SCHOOL_CONFIG.contact.secondary}`}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm w-full sm:w-auto justify-center"
+              >
+                <Phone className="h-4 w-4" />
+                {formatPhoneNumber(SCHOOL_CONFIG.contact.secondary)}
+              </a>
+            </div>
           </div>
         </div>
       </div>

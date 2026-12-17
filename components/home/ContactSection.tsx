@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 import { SCHOOL_CONFIG } from "@/config/school";
 import { formatPhoneNumber } from "@/lib/utils";
 
@@ -15,9 +15,9 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {/* Phone */}
-          <div className="bg-secondary/50 rounded-xl p-6 text-center">
+          <div className="bg-secondary/50 rounded-2xl p-6 text-center">
             <div className="inline-flex items-center justify-center h-12 w-12 bg-primary text-white rounded-full mb-4">
               <Phone className="h-6 w-6" />
             </div>
@@ -25,13 +25,13 @@ export default function ContactSection() {
             <div className="space-y-2 text-sm">
               <a
                 href={`tel:${SCHOOL_CONFIG.contact.primary}`}
-                className="block text-muted-foreground hover:text-primary transition-colors"
+                className="block text-muted-foreground hover:text-primary transition-colors font-medium"
               >
                 {formatPhoneNumber(SCHOOL_CONFIG.contact.primary)}
               </a>
               <a
                 href={`tel:${SCHOOL_CONFIG.contact.secondary}`}
-                className="block text-muted-foreground hover:text-primary transition-colors"
+                className="block text-muted-foreground hover:text-primary transition-colors font-medium"
               >
                 {formatPhoneNumber(SCHOOL_CONFIG.contact.secondary)}
               </a>
@@ -39,56 +39,42 @@ export default function ContactSection() {
           </div>
 
           {/* Email */}
-          <div className="bg-secondary/50 rounded-xl p-6 text-center">
+          <div className="bg-secondary/50 rounded-2xl p-6 text-center">
             <div className="inline-flex items-center justify-center h-12 w-12 bg-accent text-white rounded-full mb-4">
               <Mail className="h-6 w-6" />
             </div>
             <h3 className="font-heading font-bold mb-3">Email Us</h3>
             <a
               href={`mailto:${SCHOOL_CONFIG.contact.email}`}
-              className="text-sm text-muted-foreground hover:text-primary transition-colors break-all"
+              className="text-sm text-muted-foreground hover:text-primary transition-colors break-all font-medium"
             >
               {SCHOOL_CONFIG.contact.email}
             </a>
           </div>
 
           {/* Address */}
-          <div className="bg-secondary/50 rounded-xl p-6 text-center">
+          <div className="bg-secondary/50 rounded-2xl p-6 text-center">
             <div className="inline-flex items-center justify-center h-12 w-12 bg-primary text-white rounded-full mb-4">
               <MapPin className="h-6 w-6" />
             </div>
             <h3 className="font-heading font-bold mb-3">Visit Us</h3>
-            <address className="text-sm text-muted-foreground not-italic">
+            <address className="text-sm text-muted-foreground not-italic leading-relaxed">
+              {SCHOOL_CONFIG.name}
+              <br />
               {SCHOOL_CONFIG.address.line1}
               <br />
-              {SCHOOL_CONFIG.address.line2}
-              <br />
-              {SCHOOL_CONFIG.address.city}, {SCHOOL_CONFIG.address.state}{" "}
-              {SCHOOL_CONFIG.address.pincode}
+              {SCHOOL_CONFIG.address.line2}, PIN - {SCHOOL_CONFIG.address.pincode}
             </address>
-          </div>
-
-          {/* Office Hours */}
-          <div className="bg-secondary/50 rounded-xl p-6 text-center">
-            <div className="inline-flex items-center justify-center h-12 w-12 bg-accent text-white rounded-full mb-4">
-              <Clock className="h-6 w-6" />
-            </div>
-            <h3 className="font-heading font-bold mb-3">Office Hours</h3>
-            <div className="text-sm text-muted-foreground space-y-1">
-              <p>{SCHOOL_CONFIG.officeHours.weekdays}</p>
-              <p>{SCHOOL_CONFIG.officeHours.saturday}</p>
-              <p>{SCHOOL_CONFIG.officeHours.sunday}</p>
-            </div>
           </div>
         </div>
 
-        {/* Map Placeholder */}
-        <div className="mt-12 bg-gradient-to-br from-secondary to-accent/10 rounded-xl overflow-hidden aspect-video flex items-center justify-center">
-          <div className="text-center text-muted-foreground">
-            <MapPin className="h-12 w-12 mx-auto mb-3 opacity-40" />
-            <p className="text-sm">[Google Maps Location]</p>
-            <p className="text-xs mt-1">To be configured with verified address</p>
-          </div>
+        {/* Compact Location Strip */}
+        <div className="mt-8 max-w-2xl mx-auto bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-center gap-3 text-center">
+          <MapPin className="h-5 w-5 text-primary flex-shrink-0" />
+          <p className="text-sm text-muted-foreground">
+            <span className="font-semibold text-foreground">Location:</span>{" "}
+            {SCHOOL_CONFIG.address.full}
+          </p>
         </div>
       </div>
     </section>

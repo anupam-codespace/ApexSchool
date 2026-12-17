@@ -19,19 +19,19 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${SCHOOL_CONFIG.domain}`),
   title: {
-    default: `${SCHOOL_CONFIG.name} | Quality Education from Nursery to Class VI`,
+    default: `${SCHOOL_CONFIG.name} | Nursery to Class VI — Algapur, Hailakandi`,
     template: `%s | ${SCHOOL_CONFIG.name}`,
   },
   description:
-    "Apex Public Central School offers quality foundational education from Nursery to Class VI with experienced educators, modern teaching methods, and a nurturing learning environment.",
+    "Apex Public Central School (Run by Sothik Pother Dishari) in Algapur, Hailakandi offers joyful, foundational education from Nursery to Class VI. Admissions open for 2027-2028.",
   keywords: [
     "Apex Public Central School",
-    "school admissions",
+    "kids school Algapur",
+    "school in Hailakandi",
     "nursery to class 6",
-    "quality education",
-    "foundational learning",
-    "early childhood education",
-    "primary education",
+    "Sothik Pother Dishari",
+    "school admissions 2027",
+    "best primary school Hailakandi",
   ],
   authors: [{ name: SCHOOL_CONFIG.name }],
   creator: "ergonomix",
@@ -39,16 +39,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: `https://${SCHOOL_CONFIG.domain}`,
-    title: SCHOOL_CONFIG.name,
+    title: `${SCHOOL_CONFIG.name} — Opening 2027 | Nursery to Class VI`,
     description:
-      "Quality foundational education from Nursery to Class VI with experienced educators and modern teaching methods.",
+      "Run by Sothik Pother Dishari • Kapnarpar, Algapur, Hailakandi. Admissions Enquiry Open for 2027-2028.",
     siteName: SCHOOL_CONFIG.name,
+    images: [
+      {
+        url: "/images/school-logo.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${SCHOOL_CONFIG.name} Logo`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: SCHOOL_CONFIG.name,
+    title: `${SCHOOL_CONFIG.name} — Nursery to Class VI`,
     description:
-      "Quality foundational education from Nursery to Class VI",
+      "Run by Sothik Pother Dishari • Algapur, Hailakandi. Admissions Open for 2027-2028.",
+    images: ["/images/school-logo.jpg"],
   },
   robots: {
     index: true,

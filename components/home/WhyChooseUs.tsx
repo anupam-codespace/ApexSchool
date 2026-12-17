@@ -1,45 +1,63 @@
-import { GraduationCap, Users, Heart, Award, BookOpen, Lightbulb } from "lucide-react";
+"use client";
+
+import { useState, useEffect } from "react";
 
 const FEATURES = [
   {
-    icon: GraduationCap,
+    emoji: "🎒",
+    bg: "bg-blue-50 border-blue-200",
     title: "Student-Centred Learning",
     description:
-      "Every child&apos;s unique learning style and pace is respected and supported.",
+      "Every child's unique learning style and pace is respected, encouraged, and supported.",
   },
   {
-    icon: Users,
-    title: "Supportive Teaching Environment",
+    emoji: "👩‍🏫",
+    bg: "bg-emerald-50 border-emerald-200",
+    title: "Caring Teaching Environment",
     description:
-      "Experienced educators create a warm, encouraging atmosphere for learning.",
+      "Dedicated educators create a warm, joyful, and encouraging atmosphere in every classroom.",
   },
   {
-    icon: BookOpen,
-    title: "Focus on Foundational Education",
+    emoji: "📚",
+    bg: "bg-amber-50 border-amber-200",
+    title: "Strong Foundational Education",
     description:
-      "Strong academic foundations in literacy, numeracy and critical thinking.",
+      "Solid early foundations in reading, writing, numeracy, and logical thinking from Nursery onwards.",
   },
   {
-    icon: Lightbulb,
+    emoji: "🎨",
+    bg: "bg-rose-50 border-rose-200",
     title: "Creativity & Critical Thinking",
     description:
-      "Encouraging curiosity, problem-solving and innovative thinking.",
+      "Activity-based learning that sparks curiosity, imagination, and confident problem-solving.",
   },
   {
-    icon: Heart,
+    emoji: "🌟",
+    bg: "bg-purple-50 border-purple-200",
     title: "Individual Attention",
     description:
-      "Small class sizes ensure personalized guidance for every student.",
+      "With 40 seats per class, every child receives personal guidance and care.",
   },
   {
-    icon: Award,
+    emoji: "🤝",
+    bg: "bg-cyan-50 border-cyan-200",
     title: "Holistic Child Development",
     description:
-      "Balanced focus on academics, sports, creativity and social skills.",
+      "A balanced focus on academics, sports, values, communication, and social confidence.",
   },
 ];
 
 export default function WhyChooseUs() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Auto-slide on mobile every 2 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % FEATURES.length);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="py-16 lg:py-24 bg-gradient-to-b from-white to-secondary/30">
       <div className="container mx-auto px-4">
@@ -48,29 +66,63 @@ export default function WhyChooseUs() {
             Why Choose Apex Public Central School?
           </h2>
           <p className="text-lg text-muted-foreground">
-            A nurturing environment where every child can discover their potential
-            and develop a lifelong love for learning.
+            A joyful, safe, and inspiring place where children build confidence and a
+            lifelong love for learning.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {FEATURES.map((feature) => {
-            const Icon = feature.icon;
-            return (
-              <div
-                key={feature.title}
-                className="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow"
-              >
-                <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Icon className="h-6 w-6 text-primary" />
+        {/* Mobile auto-sliding card */}
+        <div className="md:hidden">
+          <div className="relative overflow-hidden rounded-2xl">
+            <div
+              className="flex transition-transform duration-500 ease-out"
+              style={{ transform: `translateX(-${activeIndex * 100}%)` }}
+            >
+              {FEATURES.map((feature) => (
+                <div key={feature.title} className="w-full flex-shrink-0 px-1">
+                  <div className={`p-6 rounded-2xl border ${feature.bg} shadow-sm`}>
+                    <div className="text-4xl mb-3">{feature.emoji}</div>
+                    <h3 className="font-heading text-xl font-bold mb-2 text-foreground">
+                      {feature.title}
+                    </h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {feature.description}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="font-heading text-xl font-bold mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-muted-foreground">{feature.description}</p>
-              </div>
-            );
-          })}
+              ))}
+            </div>
+          </div>
+          <div className="flex justify-center gap-2 mt-4">
+            {FEATURES.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className={`h-2 rounded-full transition-all ${
+                  idx === activeIndex ? "w-6 bg-primary" : "w-2 bg-slate-300"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop & Tablet grid */}
+        <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {FEATURES.map((feature) => (
+            <div
+              key={feature.title}
+              className={`p-7 rounded-2xl border ${feature.bg} shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300`}
+            >
+              <div className="text-4xl mb-4">{feature.emoji}</div>
+              <h3 className="font-heading text-xl font-bold mb-2 text-foreground">
+                {feature.title}
+              </h3>
+              <p className="text-muted-foreground leading-relaxed">
+                {feature.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

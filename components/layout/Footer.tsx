@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { SCHOOL_CONFIG } from "@/config/school";
 import { formatPhoneNumber } from "@/lib/utils";
@@ -31,7 +32,7 @@ export default function Footer() {
           {/* School Identity */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="relative h-12 w-12 rounded-lg overflow-hidden bg-white">
+              <div className="relative h-12 w-12 rounded-lg overflow-hidden bg-white flex-shrink-0">
                 <Image
                   src="/images/school-logo.jpg"
                   alt="Apex Public Central School"
@@ -43,9 +44,12 @@ export default function Footer() {
                 {SCHOOL_CONFIG.name}
               </div>
             </div>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-300 leading-relaxed mb-3">
               Building strong foundations through meaningful learning, creativity and
               individual attention.
+            </p>
+            <p className="text-xs text-slate-300">
+              Run by <strong className="text-white font-bold">{SCHOOL_CONFIG.runBy}</strong>
             </p>
           </div>
 
@@ -73,10 +77,10 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2 text-sm text-slate-300">
               <li>Nursery, LKG, UKG</li>
-              <li>Class I - V</li>
+              <li>Class I – V</li>
               <li>Class VI</li>
-              <li className="pt-2 text-accent">
-                Admissions Open for {SCHOOL_CONFIG.academicSession}
+              <li className="pt-2 text-emerald-400 font-medium">
+                Opening {SCHOOL_CONFIG.openingYear} • Admissions Open ({SCHOOL_CONFIG.academicSession})
               </li>
             </ul>
           </div>
@@ -118,7 +122,7 @@ export default function Footer() {
                   <span>
                     {SCHOOL_CONFIG.address.line1}
                     <br />
-                    {SCHOOL_CONFIG.address.line2}
+                    {SCHOOL_CONFIG.address.line2}, PIN - {SCHOOL_CONFIG.address.pincode}
                   </span>
                 </div>
               </li>
@@ -129,24 +133,32 @@ export default function Footer() {
         {/* Bottom Footer */}
         <div className="border-t border-slate-800 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-slate-400">
-              © {currentYear} {SCHOOL_CONFIG.name}. All rights reserved.
+            <p className="text-sm text-slate-400 text-center md:text-left">
+              © {currentYear} {SCHOOL_CONFIG.name}. Run by{" "}
+              <strong className="text-slate-300">{SCHOOL_CONFIG.runBy}</strong>. All rights reserved.
             </p>
             <div className="flex flex-wrap items-center gap-6 text-sm text-slate-400">
-              <button className="hover:text-white transition-colors">
+              <Link href="/privacy-policy" className="hover:text-white transition-colors">
                 Privacy Policy
-              </button>
-              <button className="hover:text-white transition-colors">
-                Terms & Conditions
-              </button>
+              </Link>
+              <Link href="/terms" className="hover:text-white transition-colors">
+                Terms &amp; Conditions
+              </Link>
             </div>
           </div>
-          
+
           {/* Developer Attribution */}
           <div className="mt-6 text-center">
             <p className="text-xs text-slate-500">
-              Designed & Developed by{" "}
-              <span className="text-slate-400 font-medium">ergonomix</span>
+              Designed &amp; Developed by{" "}
+              <a
+                href="https://ergonomix.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-slate-400 hover:text-white font-medium transition-colors underline underline-offset-2"
+              >
+                ergonomix
+              </a>
             </p>
           </div>
         </div>

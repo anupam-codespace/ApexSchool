@@ -85,8 +85,8 @@ export default function Header() {
                 <div className="font-heading font-bold text-base lg:text-lg leading-tight text-foreground">
                   {SCHOOL_CONFIG.name}
                 </div>
-                <div className="text-xs text-muted-foreground hidden sm:block">
-                  Where Learning Begins
+                <div className="text-[11px] lg:text-xs text-muted-foreground">
+                  {SCHOOL_CONFIG.address.short}
                 </div>
               </div>
             </button>

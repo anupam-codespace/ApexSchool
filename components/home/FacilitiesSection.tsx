@@ -1,41 +1,45 @@
-import { BookOpen, Computer, Palette, Dumbbell, Shield, Users } from "lucide-react";
-
 const FACILITIES = [
   {
-    icon: BookOpen,
-    title: "Well-Equipped Classrooms",
+    emoji: "🏫",
+    color: "from-blue-500 to-sky-500",
+    title: "Bright & Child-Friendly Classrooms",
     description:
-      "Bright, spacious and comfortable classrooms designed for effective learning.",
+      "Spacious, well-ventilated classrooms designed for joyful, interactive learning from Nursery to Class VI.",
   },
   {
-    icon: BookOpen,
-    title: "Library & Reading Space",
+    emoji: "📖",
+    color: "from-emerald-500 to-teal-500",
+    title: "Library & Reading Corner",
     description:
-      "Age-appropriate books and resources to encourage reading and research skills.",
+      "Age-appropriate storybooks and learning resources that nurture reading habits and curiosity early.",
   },
   {
-    icon: Computer,
-    title: "Digital Learning",
+    emoji: "💻",
+    color: "from-indigo-500 to-purple-500",
+    title: "Digital & Smart Learning",
     description:
-      "Introduction to age-appropriate educational technology and digital literacy.",
+      "Guided introduction to age-appropriate educational technology and visual learning tools.",
   },
   {
-    icon: Palette,
-    title: "Activity Areas",
+    emoji: "🎨",
+    color: "from-amber-500 to-orange-500",
+    title: "Creative Activity Zones",
     description:
-      "Dedicated spaces for creative activities, art and hands-on learning experiences.",
+      "Dedicated spaces for art, craft, music, and hands-on group activities that build confidence.",
   },
   {
-    icon: Dumbbell,
-    title: "Sports & Physical Activities",
+    emoji: "⚽",
+    color: "from-rose-500 to-pink-500",
+    title: "Sports & Physical Play",
     description:
-      "Opportunities for physical development, coordination and teamwork through sports.",
+      "Structured physical activities and outdoor play for healthy growth, coordination, and teamwork.",
   },
   {
-    icon: Shield,
-    title: "Safe Learning Environment",
+    emoji: "🛡️",
+    color: "from-cyan-500 to-blue-500",
+    title: "Safe & Caring Campus",
     description:
-      "A secure, well-maintained campus with student safety as the top priority.",
+      "A secure, welcoming, and closely supervised environment where every child feels protected.",
   },
 ];
 
@@ -48,40 +52,30 @@ export default function FacilitiesSection() {
             School Facilities
           </h2>
           <p className="text-lg text-muted-foreground">
-            Creating an environment that supports learning, growth and development
-            at every stage.
+            Designed to give young learners a safe, joyful, and inspiring environment
+            every day.
           </p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {FACILITIES.map((facility) => {
-            const Icon = facility.icon;
-            return (
+          {FACILITIES.map((facility) => (
+            <div
+              key={facility.title}
+              className="group bg-gradient-to-br from-secondary/40 to-white p-6 rounded-2xl border border-slate-100 hover:shadow-lg transition-all duration-300"
+            >
               <div
-                key={facility.title}
-                className="group bg-gradient-to-br from-secondary/50 to-white p-6 rounded-xl hover:shadow-lg transition-all"
+                className={`h-14 w-14 bg-gradient-to-br ${facility.color} rounded-xl flex items-center justify-center text-3xl mb-4 shadow-sm group-hover:scale-110 transition-transform`}
               >
-                <div className="h-14 w-14 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <Icon className="h-7 w-7 text-white" />
-                </div>
-                <h3 className="font-heading text-lg font-bold mb-2">
-                  {facility.title}
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {facility.description}
-                </p>
+                {facility.emoji}
               </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-12 bg-primary/5 border-l-4 border-primary rounded-lg p-6">
-          <p className="text-sm text-muted-foreground">
-            <strong className="text-foreground">Note:</strong> The facilities
-            listed represent the planned infrastructure. Some facilities may be in
-            the development phase. For the most current information, please contact
-            the school directly.
-          </p>
+              <h3 className="font-heading text-lg font-bold mb-2 text-foreground">
+                {facility.title}
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {facility.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
