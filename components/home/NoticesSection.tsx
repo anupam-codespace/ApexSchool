@@ -71,7 +71,7 @@ export default function NoticesSection() {
                 }}
                 className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-colors shadow-sm"
               >
-                Submit an Admission Enquiry →
+                Submit an Admission Enquiry
               </button>
             </div>
           </div>

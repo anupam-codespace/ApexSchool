@@ -1,173 +1,124 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-interface Slide {
-  id: number;
-  headline: string;
-  subtext: string;
-  primaryCTA?: string;
-  secondaryCTA?: string;
-  image: string;
-}
-
-const SLIDES: Slide[] = [
-  {
-    id: 1,
-    headline: "Where Every Young Mind Begins Its Journey",
-    subtext:
-      "Building strong foundations through meaningful learning, creativity and individual attention.",
-    primaryCTA: "Explore Our School",
-    secondaryCTA: "Enquire for Admission",
-    image: "/images/hero-1.jpg",
-  },
-  {
-    id: 2,
-    headline: "Learn Today. Lead Tomorrow.",
-    subtext:
-      "Encouraging curiosity, confidence and the skills children need to grow.",
-    primaryCTA: "Learn More",
-    image: "/images/hero-2.jpg",
-  },
-  {
-    id: 3,
-    headline: "Guided by Teachers. Inspired to Achieve.",
-    subtext:
-      "A supportive learning environment where every child receives encouragement, guidance and attention.",
-    image: "/images/hero-3.jpg",
-  },
-  {
-    id: 4,
-    headline: "Preparing Young Minds for a Changing World",
-    subtext:
-      "Combining strong academic foundations with creativity, digital awareness and modern learning experiences.",
-    image: "/images/hero-4.jpg",
-  },
-  {
-    id: 5,
-    headline: "Give Your Child the Right Start",
-    subtext: "Admissions enquiry open for Nursery to Class VI.",
-    primaryCTA: "Enquire Now",
-    image: "/images/hero-5.jpg",
-  },
+const DESKTOP_SLIDES = [
+  { src: "/images/hero-desktop-1.jpg", alt: "Apex Public Central School - Building a Brighter Future", clickable: false },
+  { src: "/images/hero-desktop-2.jpg", alt: "Apex Public Central School - Academic Excellence", clickable: false },
+  { src: "/images/hero-desktop-3.jpg", alt: "Apex Public Central School - Guided by Teachers", clickable: false },
+  { src: "/images/hero-desktop-4.jpg", alt: "Apex Public Central School - Enquiry With Us Right Now", clickable: true },
+  { src: "/images/hero-desktop-5.jpg", alt: "Apex Public Central School - Where Every Young Mind Begins Its Journey", clickable: false },
+  { src: "/images/hero-desktop-6.jpg", alt: "Apex Public Central School - Learn Today, Lead Tomorrow", clickable: false },
 ];
 
-const AUTO_ADVANCE_DELAY = 5000; // 5 seconds
+const MOBILE_SLIDES = [
+  { src: "/images/hero-mobile-1.jpg", alt: "Apex Public Central School - Academic Excellence", clickable: false },
+  { src: "/images/hero-mobile-2.jpg", alt: "Apex Public Central School - Guided by Teachers", clickable: false },
+  { src: "/images/hero-mobile-3.jpg", alt: "Apex Public Central School - Building a Brighter Future", clickable: false },
+  { src: "/images/hero-mobile-4.jpg", alt: "Apex Public Central School - Enquiry With Us Right Now", clickable: true },
+];
+
+const AUTO_ADVANCE_DELAY = 3500;
 
 export default function HeroCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [desktopIndex, setDesktopIndex] = useState(0);
+  const [mobileIndex, setMobileIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const nextSlide = useCallback(() => {
-    setCurrentIndex((current) => (current + 1) % SLIDES.length);
-  }, []);
-
-  const prevSlide = useCallback(() => {
-    setCurrentIndex((current) =>
-      current === 0 ? SLIDES.length - 1 : current - 1
-    );
-  }, []);
-
-  const goToSlide = useCallback((index: number) => {
-    setCurrentIndex(index);
+    setDesktopIndex((c) => (c + 1) % DESKTOP_SLIDES.length);
+    setMobileIndex((c) => (c + 1) % MOBILE_SLIDES.length);
   }, []);
 
   useEffect(() => {
     if (isPaused) return;
-
     const interval = setInterval(nextSlide, AUTO_ADVANCE_DELAY);
     return () => clearInterval(interval);
   }, [isPaused, nextSlide]);
 
-  const handleNavClick = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+  const scrollToAdmission = () => {
+    const el = document.querySelector("#admissions");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <section
       id="home"
-      className="relative w-full h-[500px] md:h-[600px] lg:h-[700px] overflow-hidden"
+      className="relative w-full overflow-hidden bg-slate-100"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Slides */}
-      {SLIDES.map((slide, index) => (
-        <div
-          key={slide.id}
-          className={cn(
-            "absolute inset-0 transition-opacity duration-1000",
-            index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0"
-          )}
-        >
-          {/* Background Image */}
+      {/* Desktop & Tablet 16:9 Carousel */}
+      <div className="hidden md:block relative w-full aspect-[16/9] max-h-[760px]">
+        {DESKTOP_SLIDES.map((slide, index) => (
           <div
-            className="absolute inset-0 bg-cover bg-center"
-            style={{
-              backgroundImage: `url(${slide.image})`,
-            }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30" />
-          </div>
-
-          {/* Content */}
-          <div className="relative z-20 h-full flex items-center">
-            <div className="container mx-auto px-4">
-              <div className="max-w-3xl">
-                <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                  {slide.headline}
-                </h1>
-                <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
-                  {slide.subtext}
-                </p>
-                {(slide.primaryCTA || slide.secondaryCTA) && (
-                  <div className="flex flex-wrap gap-4">
-                    {slide.primaryCTA && (
-                      <Button
-                        size="lg"
-                        onClick={() => handleNavClick("#admissions")}
-                        className="font-semibold text-base px-8 py-6"
-                      >
-                        {slide.primaryCTA}
-                      </Button>
-                    )}
-                    {slide.secondaryCTA && (
-                      <Button
-                        size="lg"
-                        variant="outline"
-                        onClick={() => handleNavClick("#about")}
-                        className="font-semibold text-base px-8 py-6 bg-white/10 backdrop-blur-sm text-white border-white/30 hover:bg-white/20"
-                      >
-                        {slide.secondaryCTA}
-                      </Button>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      ))}
-
-      {/* Indicators */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-2">
-        {SLIDES.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => goToSlide(index)}
+            key={slide.src}
+            onClick={slide.clickable ? scrollToAdmission : undefined}
             className={cn(
-              "h-2 rounded-full transition-all",
-              index === currentIndex
-                ? "w-8 bg-white"
-                : "w-2 bg-white/50 hover:bg-white/75"
+              "absolute inset-0 transition-opacity duration-700",
+              index === desktopIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none",
+              slide.clickable && "cursor-pointer"
             )}
-            aria-label={`Go to slide ${index + 1}`}
-          />
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              className="w-full h-full object-cover"
+            />
+          </div>
         ))}
+
+        {/* Desktop Indicators */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+          {DESKTOP_SLIDES.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setDesktopIndex(index)}
+              className={cn(
+                "h-2 rounded-full transition-all",
+                index === desktopIndex ? "w-8 bg-white shadow" : "w-2 bg-white/60 hover:bg-white/90"
+              )}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Mobile Carousel (cropped slightly from bottom) */}
+      <div className="block md:hidden relative w-full aspect-[4/5] max-h-[78vh]">
+        {MOBILE_SLIDES.map((slide, index) => (
+          <div
+            key={slide.src}
+            onClick={slide.clickable ? scrollToAdmission : undefined}
+            className={cn(
+              "absolute inset-0 transition-opacity duration-700",
+              index === mobileIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none",
+              slide.clickable && "cursor-pointer"
+            )}
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        ))}
+
+        {/* Mobile Indicators */}
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+          {MOBILE_SLIDES.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setMobileIndex(index)}
+              className={cn(
+                "h-2 rounded-full transition-all",
+                index === mobileIndex ? "w-7 bg-white shadow" : "w-2 bg-white/60"
+              )}
+              aria-label={`Go to mobile slide ${index + 1}`}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

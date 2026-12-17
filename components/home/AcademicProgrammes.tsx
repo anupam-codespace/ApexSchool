@@ -94,8 +94,8 @@ export default function AcademicProgrammes() {
                 className={`rounded-2xl border-t-4 ${programme.accentColor} p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between`}
               >
                 <div>
-                  {/* Auto-sliding photo frame */}
-                  <div className="relative aspect-[16/10] rounded-xl overflow-hidden mb-5 bg-slate-100">
+                  {/* Auto-sliding 4:3 photo frame */}
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-5 bg-slate-100">
                     {photos.map((src, idx) => (
                       <img
                         key={src}
@@ -154,7 +154,7 @@ export default function AcademicProgrammes() {
             onClick={scrollToAdmission}
             className="inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-base transition-colors shadow-md"
           >
-            Enquire for Admission →
+            Enquire for Admission
           </button>
         </div>
       </div>
