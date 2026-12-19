@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { GraduationCap, Award, Briefcase, ChevronLeft, ChevronRight } from "lucide-react";
+import { GraduationCap, Briefcase, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface Teacher {
@@ -127,34 +127,37 @@ export default function TeachersSection() {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="grid grid-cols-1 md:grid-cols-12 items-center">
-            {/* Left: 4:5 Portrait Frame */}
-            <div className="md:col-span-5 p-5 sm:p-6 bg-gradient-to-br from-blue-50 via-white to-amber-50/40 flex justify-center">
-              <div className="relative w-full max-w-[280px] aspect-[4/5] rounded-xl overflow-hidden bg-white shadow-md border-2 border-blue-100">
+          <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+            {/* Left: Full-bleed 4:3 Portrait Frame */}
+            <div className="md:col-span-5 relative aspect-[4/3] bg-white overflow-hidden">
+              {TEACHERS.map((t, index) => (
                 <img
-                  key={teacher.id}
-                  src={teacher.image}
-                  alt={teacher.name}
-                  className="w-full h-full object-cover object-top transition-opacity duration-500"
+                  key={t.id}
+                  src={t.image}
+                  alt={t.name}
+                  loading="eager"
+                  className={cn(
+                    "absolute inset-0 w-full h-full object-cover object-top transition-opacity duration-500",
+                    index === currentIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                  )}
                 />
-              </div>
+              ))}
             </div>
 
-            {/* Right: Teacher Details */}
+            {/* Right: Teacher Details (Name -> Designation -> Qualification -> Experience) */}
             <div className="md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold w-fit mb-4 border border-blue-100">
-                <Award className="w-3.5 h-3.5 text-amber-500" />
-                <span>{teacher.designation}</span>
-              </div>
-
-              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mb-4">
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 mb-1">
                 {teacher.name}
               </h3>
 
-              <div className="space-y-3 text-slate-700">
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-amber-50 border border-amber-200/60 flex items-center justify-center shrink-0 mt-0.5">
-                    <GraduationCap className="w-5 h-5 text-amber-600" />
+              <p className="text-sm font-semibold text-blue-700 mb-5">
+                {teacher.designation}
+              </p>
+
+              <div className="space-y-3.5 text-slate-700">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-900 shadow-sm flex items-center justify-center shrink-0">
+                    <GraduationCap className="w-5 h-5" />
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
@@ -167,9 +170,9 @@ export default function TeachersSection() {
                 </div>
 
                 {teacher.experience && (
-                  <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-blue-50 border border-blue-200/60 flex items-center justify-center shrink-0 mt-0.5">
-                      <Briefcase className="w-5 h-5 text-blue-600" />
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-sm flex items-center justify-center shrink-0">
+                      <Briefcase className="w-5 h-5" />
                     </div>
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">

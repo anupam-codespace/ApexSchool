@@ -97,7 +97,7 @@ export default function AdmissionForm() {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-6 md:p-10">
+    <div className="bg-amber-50/70 border border-amber-200/80 rounded-2xl shadow-lg p-6 md:p-10">
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div className="grid md:grid-cols-2 gap-6">
           {/* Parent Name */}

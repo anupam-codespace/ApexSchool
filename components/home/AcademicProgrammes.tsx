@@ -104,7 +104,7 @@ export default function AcademicProgrammes() {
 
                 {/* Details box below the picture */}
                 <div
-                  className={`rounded-2xl border-t-4 ${programme.accentColor} p-6 shadow-sm hover:shadow-md transition-shadow flex-1 flex flex-col justify-between`}
+                  className={`rounded-2xl border border-slate-200/80 ${programme.accentColor} p-6 shadow-sm hover:shadow-md transition-shadow flex-1 flex flex-col justify-between`}
                 >
                   <div>
                     <div className="mb-3">

@@ -20,24 +20,19 @@ export default function AdmissionSection() {
 
           <AdmissionForm />
 
-          <div className="mt-8 bg-slate-50 border border-slate-200 rounded-xl p-4 md:p-5 text-center">
-            <p className="text-sm text-muted-foreground mb-3">
+          <div className="mt-8 bg-blue-50/70 border border-blue-200/80 rounded-2xl p-5 md:p-6 text-center">
+            <p className="text-sm font-medium text-slate-700 mb-4">
               Have questions? Speak directly with our admission desk:
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <a
                 href={`tel:${SCHOOL_CONFIG.contact.primary}`}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm w-full sm:w-auto justify-center"
+                className="inline-flex items-center gap-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition-all w-full sm:w-auto justify-center"
               >
-                <Phone className="h-4 w-4" />
-                {formatPhoneNumber(SCHOOL_CONFIG.contact.primary)}
-              </a>
-              <a
-                href={`tel:${SCHOOL_CONFIG.contact.secondary}`}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline bg-white px-4 py-2 rounded-lg border border-slate-200 shadow-sm w-full sm:w-auto justify-center"
-              >
-                <Phone className="h-4 w-4" />
-                {formatPhoneNumber(SCHOOL_CONFIG.contact.secondary)}
+                <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-400 text-slate-900">
+                  <Phone className="h-4 w-4" />
+                </span>
+                <span>Call {formatPhoneNumber(SCHOOL_CONFIG.contact.primary)}</span>
               </a>
             </div>
           </div>
