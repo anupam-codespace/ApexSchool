@@ -49,43 +49,39 @@ export default function HeroCarousel() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Desktop & Tablet 16:9 Carousel (Classy framed container) */}
-      <div className="hidden md:block bg-gradient-to-b from-slate-50 to-white py-4 lg:py-6">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden shadow-lg border border-slate-200/70">
-            {DESKTOP_SLIDES.map((slide, index) => (
-              <div
-                key={slide.src}
-                onClick={slide.clickable ? scrollToAdmission : undefined}
-                className={cn(
-                  "absolute inset-0 transition-opacity duration-700",
-                  index === desktopIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none",
-                  slide.clickable && "cursor-pointer"
-                )}
-              >
-                <img
-                  src={slide.src}
-                  alt={slide.alt}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ))}
-
-            {/* Desktop Indicators */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-              {DESKTOP_SLIDES.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setDesktopIndex(index)}
-                  className={cn(
-                    "h-2 rounded-full transition-all",
-                    index === desktopIndex ? "w-8 bg-white shadow" : "w-2 bg-white/60 hover:bg-white/90"
-                  )}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
+      {/* Desktop & Tablet 16:9 Carousel (Full-width) */}
+      <div className="hidden md:block relative w-full aspect-[16/9]">
+        {DESKTOP_SLIDES.map((slide, index) => (
+          <div
+            key={slide.src}
+            onClick={slide.clickable ? scrollToAdmission : undefined}
+            className={cn(
+              "absolute inset-0 transition-opacity duration-700",
+              index === desktopIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none",
+              slide.clickable && "cursor-pointer"
+            )}
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              className="w-full h-full object-cover"
+            />
           </div>
+        ))}
+
+        {/* Desktop Indicators */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex gap-2">
+          {DESKTOP_SLIDES.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setDesktopIndex(index)}
+              className={cn(
+                "h-2 rounded-full transition-all",
+                index === desktopIndex ? "w-8 bg-white shadow" : "w-2 bg-white/60 hover:bg-white/90"
+              )}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
         </div>
       </div>
 
