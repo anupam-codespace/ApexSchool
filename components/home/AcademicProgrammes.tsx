@@ -16,43 +16,40 @@ const ACADEMIC_PROGRAMMES = [
   {
     stage: "Early Years Foundation",
     classes: ["Nursery", "LKG", "UKG"],
-    emoji: "🧸",
     accentColor: "border-amber-400 bg-amber-50/60",
     description:
-      "Joyful play-based learning that sparks curiosity, builds early language and numeracy, and helps little ones love coming to school.",
+      "A warm, joyful play-based curriculum designed to spark natural curiosity, build early language and numeracy skills, and help young learners feel safe, happy, and excited for school every day.",
     focus: [
-      "Phonics & Storytelling",
-      "Hands-on Number Play",
-      "Art, Music & Movement",
-      "Social & Motor Skills",
+      "Phonics, Rhymes & Storytelling",
+      "Hands-on Number & Shape Play",
+      "Creative Art, Music & Movement",
+      "Social, Emotional & Motor Skills",
     ],
   },
   {
     stage: "Primary School",
     classes: ["Class I", "Class II", "Class III", "Class IV", "Class V"],
-    emoji: "📖",
     accentColor: "border-rose-400 bg-rose-50/50",
     description:
-      "Strong foundational skills in reading, writing, mathematics, and environmental awareness with caring individual attention.",
+      "Building strong academic foundations in reading, writing, mathematics, and environmental studies through interactive classroom activities, regular practice, and caring individual attention.",
     focus: [
-      "Fluent Reading & Writing",
-      "Conceptual Mathematics",
-      "Science & Nature Discovery",
-      "Confident Communication",
+      "Fluent Reading, Grammar & Writing",
+      "Conceptual & Mental Mathematics",
+      "Science & Environmental Discovery",
+      "Confident Speaking & Teamwork",
     ],
   },
   {
     stage: "Upper Primary",
     classes: ["Class VI"],
-    emoji: "🚀",
     accentColor: "border-indigo-400 bg-indigo-50/50",
     description:
-      "Deepening analytical thinking, subject mastery, and independent problem-solving to prepare students for higher classes.",
+      "Transitioning students toward deeper analytical thinking, structured subject mastery, and independent problem-solving to build confidence for higher secondary education.",
     focus: [
-      "Subject-Based Mastery",
+      "In-Depth Subject Mastery",
       "Logical & Critical Thinking",
-      "Project & Lab Activities",
-      "Academic Confidence",
+      "Science Projects & Lab Activities",
+      "Exam Readiness & Study Skills",
     ],
   },
 ];
@@ -89,49 +86,48 @@ export default function AcademicProgrammes() {
           {ACADEMIC_PROGRAMMES.map((programme, pIdx) => {
             const photos = PHOTO_SETS[pIdx];
             return (
-              <div
-                key={programme.stage}
-                className={`rounded-2xl border-t-4 ${programme.accentColor} p-6 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between`}
-              >
-                <div>
-                  {/* Auto-sliding 4:3 photo frame */}
-                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-5 bg-slate-100">
-                    {photos.map((src, idx) => (
-                      <img
-                        key={src}
-                        src={src}
-                        alt={`${programme.stage} activity ${idx + 1}`}
-                        loading="lazy"
-                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-                          idx === slideIndex ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-                    ))}
-                  </div>
+              <div key={programme.stage} className="flex flex-col">
+                {/* Auto-sliding 4:3 photo frame outside/above the box */}
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-slate-100 shadow-sm">
+                  {photos.map((src, idx) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`${programme.stage} activity ${idx + 1}`}
+                      loading="lazy"
+                      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
+                        idx === slideIndex ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  ))}
+                </div>
 
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="text-3xl">{programme.emoji}</span>
-                    <div>
+                {/* Details box below the picture */}
+                <div
+                  className={`rounded-2xl border-t-4 ${programme.accentColor} p-6 shadow-sm hover:shadow-md transition-shadow flex-1 flex flex-col justify-between`}
+                >
+                  <div>
+                    <div className="mb-3">
                       <h3 className="font-heading text-xl font-bold text-foreground">
                         {programme.stage}
                       </h3>
-                      <p className="text-sm font-semibold text-slate-700">
+                      <p className="text-sm font-semibold text-blue-700 mt-0.5">
                         {programme.classes.join(" • ")}
                       </p>
                     </div>
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-5">
+                      {programme.description}
+                    </p>
                   </div>
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                    {programme.description}
-                  </p>
-                </div>
 
-                <div className="grid grid-cols-1 gap-2 pt-4 border-t border-slate-200/70">
-                  {programme.focus.map((item) => (
-                    <div key={item} className="flex items-center gap-2.5">
-                      <span className="h-2 w-2 bg-amber-500 rounded-full flex-shrink-0" />
-                      <span className="text-sm font-medium text-foreground">{item}</span>
-                    </div>
-                  ))}
+                  <div className="grid grid-cols-1 gap-2 pt-4 border-t border-slate-200/70">
+                    {programme.focus.map((item) => (
+                      <div key={item} className="flex items-center gap-2.5">
+                        <span className="h-2 w-2 bg-amber-500 rounded-full flex-shrink-0" />
+                        <span className="text-sm font-medium text-foreground">{item}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             );

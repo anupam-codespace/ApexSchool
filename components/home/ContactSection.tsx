@@ -17,21 +17,21 @@ export default function ContactSection() {
 
         <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {/* Phone */}
-          <div className="bg-secondary/50 rounded-2xl p-6 text-center">
-            <div className="inline-flex items-center justify-center h-12 w-12 bg-primary text-white rounded-full mb-4">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div className="inline-flex items-center justify-center h-14 w-14 bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-2xl shadow-md ring-4 ring-blue-100 mb-4">
               <Phone className="h-6 w-6" />
             </div>
-            <h3 className="font-heading font-bold mb-3">Call Us</h3>
+            <h3 className="font-heading font-bold text-lg text-slate-900 mb-3">Call Us</h3>
             <div className="space-y-2 text-sm">
               <a
                 href={`tel:${SCHOOL_CONFIG.contact.primary}`}
-                className="block text-muted-foreground hover:text-primary transition-colors font-medium"
+                className="block text-slate-600 hover:text-blue-700 transition-colors font-medium"
               >
                 {formatPhoneNumber(SCHOOL_CONFIG.contact.primary)}
               </a>
               <a
                 href={`tel:${SCHOOL_CONFIG.contact.secondary}`}
-                className="block text-muted-foreground hover:text-primary transition-colors font-medium"
+                className="block text-slate-600 hover:text-blue-700 transition-colors font-medium"
               >
                 {formatPhoneNumber(SCHOOL_CONFIG.contact.secondary)}
               </a>
@@ -39,26 +39,26 @@ export default function ContactSection() {
           </div>
 
           {/* Email */}
-          <div className="bg-secondary/50 rounded-2xl p-6 text-center">
-            <div className="inline-flex items-center justify-center h-12 w-12 bg-accent text-white rounded-full mb-4">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div className="inline-flex items-center justify-center h-14 w-14 bg-gradient-to-br from-amber-400 to-amber-500 text-slate-900 rounded-2xl shadow-md ring-4 ring-amber-100 mb-4">
               <Mail className="h-6 w-6" />
             </div>
-            <h3 className="font-heading font-bold mb-3">Email Us</h3>
+            <h3 className="font-heading font-bold text-lg text-slate-900 mb-3">Email Us</h3>
             <a
               href={`mailto:${SCHOOL_CONFIG.contact.email}`}
-              className="text-sm text-muted-foreground hover:text-primary transition-colors break-all font-medium"
+              className="text-sm text-slate-600 hover:text-blue-700 transition-colors break-all font-medium"
             >
               {SCHOOL_CONFIG.contact.email}
             </a>
           </div>
 
           {/* Address */}
-          <div className="bg-secondary/50 rounded-2xl p-6 text-center">
-            <div className="inline-flex items-center justify-center h-12 w-12 bg-primary text-white rounded-full mb-4">
+          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
+            <div className="inline-flex items-center justify-center h-14 w-14 bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-2xl shadow-md ring-4 ring-blue-100 mb-4">
               <MapPin className="h-6 w-6" />
             </div>
-            <h3 className="font-heading font-bold mb-3">Visit Us</h3>
-            <address className="text-sm text-muted-foreground not-italic leading-relaxed">
+            <h3 className="font-heading font-bold text-lg text-slate-900 mb-3">Visit Us</h3>
+            <address className="text-sm text-slate-600 not-italic leading-relaxed">
               {SCHOOL_CONFIG.name}
               <br />
               {SCHOOL_CONFIG.address.line1}

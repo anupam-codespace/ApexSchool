@@ -15,10 +15,10 @@ export default function AnnouncementBar() {
   const [isPaused, setIsPaused] = useState(false);
 
   return (
-    <div className="bg-accent text-white py-3 overflow-hidden">
+    <div className="bg-blue-700 text-white py-3 overflow-hidden border-y border-amber-400/40">
       <div className="container mx-auto px-4">
         <div className="flex items-center gap-4">
-          <Bell className="h-5 w-5 flex-shrink-0" />
+          <Bell className="h-5 w-5 flex-shrink-0 text-amber-300" />
           <div
             className="flex-1 overflow-hidden"
             onMouseEnter={() => setIsPaused(true)}

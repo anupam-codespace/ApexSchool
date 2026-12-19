@@ -4,6 +4,7 @@ import HeroCarousel from "@/components/home/HeroCarousel";
 import AnnouncementBar from "@/components/home/AnnouncementBar";
 import AboutSection from "@/components/home/AboutSection";
 import PrincipalMessage from "@/components/home/PrincipalMessage";
+import TeachersSection from "@/components/home/TeachersSection";
 import AcademicProgrammes from "@/components/home/AcademicProgrammes";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 // import LifeLiteracyWheel from "@/components/home/LifeLiteracyWheel";
@@ -24,6 +25,7 @@ export default function Home() {
         <AnnouncementBar />
         <AboutSection />
         <PrincipalMessage />
+        <TeachersSection />
         <AcademicProgrammes />
         <WhyChooseUs />
         {/* Life Literacy section on hold */}

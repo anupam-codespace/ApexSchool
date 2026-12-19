@@ -6,10 +6,10 @@ export const SCHOOL_CONFIG = {
   openingYear: "2027",
 
   contact: {
-    primary: "+91 84040 68685",
+    primary: "+91 88765 05850",
     secondary: "+91 88765 05850",
     email: "apexpubliccentralschool@gmail.com",
-    whatsapp: "+91 84040 68685",
+    whatsapp: "+91 88765 05850",
   },
 
   ceo: {
