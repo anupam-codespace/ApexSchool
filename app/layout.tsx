@@ -18,20 +18,29 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${SCHOOL_CONFIG.domain}`),
+  alternates: {
+    canonical: "/",
+  },
   title: {
-    default: `${SCHOOL_CONFIG.name} | Nursery to Class VI — Algapur, Hailakandi`,
+    default: `${SCHOOL_CONFIG.name} | Nursery to Class VI — Algapur, Hailakandi, Assam`,
     template: `%s | ${SCHOOL_CONFIG.name}`,
   },
   description:
-    "Apex Public Central School (Run by Sothik Pother Dishari) in Algapur, Hailakandi offers joyful, foundational education from Nursery to Class VI. Admissions open for 2027-2028.",
+    "Apex Public Central School (Run by Sothik Pother Dishari) in Kapnarpar, Algapur, Hailakandi, Assam offers joyful foundational education from Nursery to Class VI. Admissions open for 2027-2028.",
   keywords: [
     "Apex Public Central School",
+    "Apex Public Central School Algapur",
+    "Apex Public Central School Hailakandi",
+    "best school in Algapur",
+    "best school in Hailakandi",
+    "top school in Hailakandi Assam",
     "kids school Algapur",
-    "school in Hailakandi",
-    "nursery to class 6",
+    "primary school in Hailakandi",
+    "nursery to class 6 Hailakandi",
+    "Kapnarpar school",
+    "Barak Valley school",
     "Sothik Pother Dishari",
-    "school admissions 2027",
-    "best primary school Hailakandi",
+    "school admissions 2027 Assam",
   ],
   authors: [{ name: SCHOOL_CONFIG.name }],
   creator: "ergonomix",
@@ -72,6 +81,25 @@ export const metadata: Metadata = {
   },
 };
 
+const schoolJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: SCHOOL_CONFIG.name,
+  url: `https://${SCHOOL_CONFIG.domain}`,
+  logo: `https://${SCHOOL_CONFIG.domain}/images/school-logo.jpg`,
+  telephone: SCHOOL_CONFIG.contact.primary,
+  email: SCHOOL_CONFIG.contact.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: SCHOOL_CONFIG.address.line1,
+    addressLocality: SCHOOL_CONFIG.address.city,
+    addressRegion: "Assam",
+    postalCode: SCHOOL_CONFIG.address.pincode,
+    addressCountry: "IN",
+  },
+  areaServed: ["Algapur", "Hailakandi", "Barak Valley", "Assam"],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -80,6 +108,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolJsonLd) }}
+        />
         {children}
         <Toaster position="top-center" richColors />
       </body>
